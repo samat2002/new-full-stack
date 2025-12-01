@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { Suspense } from 'react';
+import InputForm from './inputForm';
 
 const Login = () => {
     return (
@@ -8,12 +9,12 @@ const Login = () => {
             <div className="w-full md:w-1/2 flex justify-center">
                 <div className="flex flex-col items-center justify-center w-3/5">
                     <div className="flex flex-col items-center py-2 w-full">
-                        <h1 className="text-2xl font-bold">เข้าสู่ระบบ</h1>
-                        <p className="opacity-70">กรอก อีเมลล์ และรหัสผ่าน เพื่อเข้าสู่</p>
+                        <h1 className="text-2xl font-bold">Log in</h1>
+                        {/* <p className="opacity-70"></p> */}
                     </div>
 
                     <Suspense fallback={<div>Loading form...</div>}>
-                        {/* <LoginForm /> */}
+                        <InputForm />
                     </Suspense>
                 </div>
             </div>
