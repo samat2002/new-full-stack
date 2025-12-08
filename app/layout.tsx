@@ -1,26 +1,45 @@
-import type { Metadata } from "next";
+"use client"
 import "./globals.css";
 import "antd/dist/reset.css";
-import { Menu, Avatar, Layout } from "antd";
+import { Menu, Avatar, Layout, Dropdown, MenuProps } from "antd";
 import Sider from "antd/es/layout/Sider";
 import { Content, Header } from "antd/es/layout/layout";
+import { usePathname, useRouter } from "next/navigation";
+import Cookies from "js-cookie";
+import { UserOutlined, LogoutOutlined } from "@ant-design/icons";
 
-export const metadata: Metadata = {
-  title: "My Fullstack App",
-  description: "Demo with Next.js + AntD",
-};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // const pathname = usePathname();
-  // const isAuthRoute = ["/login", "/register"].includes(pathname) //|| pathname.startsWith("/display/");
+  const pathname = usePathname();
+  const router = useRouter();
+  const isAuthRoute = ["/login", "/register"].includes(pathname) //|| pathname.startsWith("/display/");
 
-  // if (isAuthRoute) {
-  //   return (
-  //     <html>
-  //       <body>{children}</body>
-  //     </html>
-  //   );
-  // }
+  const handleLogout = () => {
+    Cookies.remove("token");
+    router.push("/login");
+  };
+
+  const items: MenuProps['items'] = [
+    {
+      key: '1',
+      label: 'Profile',
+      icon: <UserOutlined />,
+    },
+    {
+      key: '2',
+      label: 'Logout',
+      icon: <LogoutOutlined />,
+      onClick: handleLogout,
+    },
+  ];
+
+  if (isAuthRoute) {
+    return (
+      <html>
+        <body>{children}</body>
+      </html>
+    );
+  }
 
   return (
     <html lang="en">
@@ -54,7 +73,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               }}
             >
               <h1 className="text-xl font-bold">My Fullstack App</h1>
-              <Avatar src="https://i.pravatar.cc/40" />
+              <Dropdown menu={{ items }} placement="bottomRight" arrow>
+                <Avatar src="https://i.pravatar.cc/40" style={{ cursor: "pointer" }} />
+              </Dropdown>
             </Header>
 
             <Content style={{ margin: "24px 16px 0" }}>

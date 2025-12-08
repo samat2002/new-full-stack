@@ -2,7 +2,7 @@
 import { Button, Form, FormProps, Input } from 'antd'
 import axios from 'axios';
 import React from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from "next/navigation"
 
 type FieldType = {
     email?: string;
@@ -11,20 +11,24 @@ type FieldType = {
 
 export default function InputForm() {
     const router = useRouter()
+    const searchParams = useSearchParams();
 
     const onFinish: FormProps<FieldType>['onFinish'] = (values) => {
-        console.log('Success:', values);
         Login(values)
     };
 
     const Login = (body: FieldType) => {
-        try {
-            const response = axios.post('/api/auth/login', body);
-            console.log('response', response);
-            router.push('/')
-        } catch (e) {
-            console.error(e);
-        }
+        axios.post('/api/auth/login', body)
+            .then((res) => {
+                if (res.status === 200) {
+                    const rawRedirect = searchParams.get('redirect') ?? '/';
+                    const redirectTo = decodeURIComponent(rawRedirect);
+                    router.push(redirectTo);
+                }
+            })
+            .catch((err) => {
+                console.log(err)
+            })
     };
 
     const onFinishFailed: FormProps<FieldType>['onFinishFailed'] = (errorInfo) => {

@@ -23,7 +23,13 @@ export async function POST(req: Request) {
         });
 
         const res = NextResponse.json({ message: "Login success" });
-        res.cookies.set("token", token, { httpOnly: true, path: "/" });
+        // res.cookies.set("token", token, { httpOnly: true, path: "/" });
+
+        res.cookies.set("token", token, {
+            httpOnly: true,
+            expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+            path: "/",
+        });
 
         return res;
     } catch (e) {

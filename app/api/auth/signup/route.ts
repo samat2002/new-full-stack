@@ -21,7 +21,15 @@ export async function POST(req: Request) {
             data: { email, password: hashed, name },
         });
 
-        return NextResponse.json({ id: user.id, email: user.email });
+        return NextResponse.json(
+            { message: "Login success" },
+            {
+                status: 200,
+                headers: {
+                    "Set-Cookie": `token=abc123; Path=/; HttpOnly; Max-Age=86400`,
+                },
+            }
+        );
     } catch (e) {
         console.error(e);
         return NextResponse.json({ error: "Something went wrong" }, { status: 500 });

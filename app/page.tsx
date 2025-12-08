@@ -1,9 +1,10 @@
 import React from 'react'
+import Users from './users/page'
 
 export default function Home() {
   return (
     <div>
-      hi i am home
+      <Users />
     </div>
   )
 }

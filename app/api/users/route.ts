@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcrypt";
 
 const prisma = new PrismaClient();
 
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
         data: {
             name: body.name,
             email: body.email,
-            password: body.password,
+            password: await bcrypt.hash(body.password, 10),
         },
     });
     return NextResponse.json(newUser);
@@ -37,6 +38,7 @@ export async function PUT(req: Request) {
         data: {
             name: body.name,
             email: body.email,
+            password: await bcrypt.hash(body.password, 10),
         },
     });
     return NextResponse.json(updatedUser);
